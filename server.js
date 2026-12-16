@@ -2,7 +2,6 @@ import express from 'express';
 
 const app = express();
 
-
 const tasks = [
     {
         id: 1,
@@ -35,7 +34,60 @@ const tasks = [
 ];
 
 app.get('/tasks', (req, res) => {
-    res.json(tasks);
+    let filteredTasks = tasks;
+
+    if (req.query.done !== undefined) {
+        if (req.query.done !== 'true' && req.query.done !== 'false') {
+            return res.status(400).json({
+                error: 'done must be true or false'
+            });
+        }
+
+        const done = req.query.done === 'true';
+        filteredTasks = filteredTasks.filter(task => task.done === done);
+    }
+
+    if (req.query.priority !== undefined) {
+        const priority = Number(req.query.priority);
+
+        if (![1, 2, 3].includes(priority) || req.query.priority.trim() === '') {
+            return res.status(400).json({
+                error: 'priority must be 1, 2, or 3'
+            });
+        }
+
+        filteredTasks = filteredTasks.filter(task => task.priority === priority);
+    }
+
+    res.json(filteredTasks);
+});
+
+app.get('/tasks/stats', (req, res) => {
+    const total = tasks.length;
+    const done = tasks.filter(task => task.done).length;
+    const open = tasks.filter(task => !task.done).length;
+
+    res.json({ total, done, open });
+});
+
+app.get('/tasks/:id', (req, res) => {
+    const id = Number(req.params.id);
+
+    if (!Number.isInteger(id) || id <= 0) {
+        return res.status(400).json({
+            error: 'Task id must be a positive integer'
+        });
+    }
+
+    const task = tasks.find(task => task.id === id);
+
+    if (!task) {
+        return res.status(404).json({
+            error: 'Task not found'
+        });
+    }
+
+    res.json(task);
 });
 
 app.get('/', (req, res) => {
