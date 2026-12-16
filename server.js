@@ -3,7 +3,7 @@ import express from 'express';
 const app = express();
 
 app.get('/', (req, res) => {
-    res.send('Task Manager API');
+    res.send('My Task Manager API');
 });
 
 app.get('/health', (req, res) => {
