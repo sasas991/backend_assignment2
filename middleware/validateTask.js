@@ -1,4 +1,5 @@
 import { HttpError } from '../utils/HttpError.js';
+
 export function validateTask(req, res, next) {
     const { title, course, priority = 2 } = req.body ?? {};
 
@@ -10,10 +11,12 @@ export function validateTask(req, res, next) {
         throw new HttpError(400, 'course must be between 2 and 40 characters');
     }
 
-    if (![1, 2, 3].includes(priority)) {
+    const parsedPriority = typeof priority === 'boolean' ? NaN : Number(priority);
+
+    if (![1, 2, 3].includes(parsedPriority)) {
         throw new HttpError(400, 'priority must be 1, 2, or 3');
     }
 
-    req.taskData = { title: title.trim(), course: course.trim(), priority };
+    req.taskData = { title: title.trim(), course: course.trim(), priority: parsedPriority };
     next();
 }

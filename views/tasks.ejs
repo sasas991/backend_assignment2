@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tasks</title>
+</head>
+<body>
+    <h1>Tasks</h1>
+
+    <% if (tasks.length === 0) { %>
+        <p>No tasks yet</p>
+    <% } else { %>
+        <table border="1" cellpadding="6" cellspacing="0">
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Course</th>
+                    <th>Priority</th>
+                    <th>Done</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% for (const task of tasks) { %>
+                    <tr>
+                        <td><%= task.title %></td>
+                        <td><%= task.course %></td>
+                        <td><%= task.priority %></td>
+                        <td><%= task.done %></td>
+                    </tr>
+                <% } %>
+            </tbody>
+        </table>
+    <% } %>
+
+    <h2>Add Task</h2>
+    <form method="POST" action="/tasks">
+        <div>
+            <label for="title">Title</label>
+            <input id="title" name="title" type="text" required>
+        </div>
+        <div>
+            <label for="course">Course</label>
+            <input id="course" name="course" type="text" required>
+        </div>
+        <div>
+            <label for="priority">Priority</label>
+            <select id="priority" name="priority">
+                <option value="1">1</option>
+                <option value="2" selected>2</option>
+                <option value="3">3</option>
+            </select>
+        </div>
+        <button type="submit">Add Task</button>
+    </form>
+</body>
+</html>
